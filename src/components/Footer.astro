@@ -1,0 +1,98 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="brand">
+                <h3><span>RPM</span> Motos</h3>
+                <p>Velocidad. Diseño. Libertad.</p>
+            </div>
+            <div class="socials">
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Twitter">Twitter</a>
+                <a href="#" aria-label="YouTube">YouTube</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; {year} RPM Motos. Todos los derechos reservados.</p>
+            <p>Desarrollado por <a href="https://github.com/jpom1" target="_blank" rel="noopener noreferrer">Pablo Olivera</a></p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    footer {
+        background-color: var(--color-black);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: var(--spacing-lg) 0;
+        margin-top: auto;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-md);
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-md);
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+
+    .brand h3 {
+        font-size: 1.5rem;
+        color: var(--color-white);
+        margin-bottom: 0.5rem;
+    }
+
+    .brand span {
+        color: var(--color-yellow);
+    }
+
+    .brand p {
+        color: var(--color-text-muted);
+        font-size: 0.9rem;
+    }
+
+    .socials {
+        display: flex;
+        gap: var(--spacing-md);
+    }
+
+    .socials a {
+        color: var(--color-text);
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .socials a:hover {
+        color: var(--color-red);
+    }
+
+    .copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: var(--spacing-md);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .copyright p {
+        font-size: 0.85rem;
+        color: var(--color-text-muted);
+    }
+
+    .copyright a {
+        color: var(--color-white);
+        text-decoration: underline; 
+    }
+</style>

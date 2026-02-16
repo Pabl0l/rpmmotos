@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Modelos | RPM Motos">
+	<main>
+		<section class="model-hero">
+            <video autoplay muted loop playsinline class="hero-video">
+                <!-- User needs to add this video -->
+                <source src="/videos/modelos.mp4" type="video/mp4">
+            </video>
+            <div class="overlay"></div>
+			<div class="container hero-content">
+				<h1>Nuestros <span class="text-accent">Modelos</span></h1>
+				<p class="subtitle">Potencia bruta. Estilo inconfundible.</p>
+			</div>
+		</section>
+
+        <section class="models-grid">
+            <div class="container">
+                <!-- Placeholder for dynamic content or static items -->
+                <div class="model-card">
+                    <div class="card-image placeholder-image"></div>
+                    <div class="card-content">
+                        <h3>Street Fighter V4</h3>
+                        <p class="category">Deportiva</p>
+                        <a href="/modelos/street-fighter" class="btn-link">Ver Detalles &rarr;</a>
+                    </div>
+                </div>
+                 <div class="model-card">
+                    <div class="card-image placeholder-image"></div>
+                    <div class="card-content">
+                        <h3>Dune Runner X</h3>
+                        <p class="category">Enduro</p>
+                        <a href="/modelos/dune-runner" class="btn-link">Ver Detalles &rarr;</a>
+                    </div>
+                </div>
+                 <div class="model-card">
+                    <div class="card-image placeholder-image"></div>
+                    <div class="card-content">
+                        <h3>Night Prowler</h3>
+                        <p class="category">Urbana</p>
+                        <a href="/modelos/night-prowler" class="btn-link">Ver Detalles &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+	</main>
+</Layout>
+
+<style>
+    .model-hero {
+        position: relative;
+        height: 80vh; /* High impact header */
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-top: 0; /* Remove previous margin */
+    }
+
+    .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 4rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .text-accent {
+        color: var(--color-yellow);
+    }
+
+    .subtitle {
+        color: var(--color-text-muted);
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .models-grid {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-md);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .model-card {
+        background: var(--color-dark-gray);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        overflow: hidden;
+    }
+
+    .model-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--color-yellow);
+    }
+
+    .placeholder-image {
+        width: 100%;
+        height: 250px;
+        background: #2a2a2a;
+        background-image: repeating-linear-gradient(45deg, #2a2a2a 25%, #333 25%, #333 50%, #2a2a2a 50%, #2a2a2a 75%, #333 75%, #333 100%);
+        background-size: 20px 20px;
+    }
+
+    .card-content {
+        padding: var(--spacing-md);
+    }
+
+    .model-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--color-white);
+    }
+
+    .category {
+        color: var(--color-text-muted);
+        font-size: 0.9rem;
+        margin-bottom: var(--spacing-md);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-link {
+        display: inline-block;
+        color: var(--color-yellow);
+        font-family: var(--font-heading);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+    }
+
+    .btn-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--color-yellow);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+    }
+
+    .model-card:hover .btn-link::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+</style>

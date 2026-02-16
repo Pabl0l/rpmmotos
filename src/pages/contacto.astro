@@ -1,0 +1,172 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contacto | RPM Motos">
+	<main>
+		<section class="page-header">
+			<div class="container">
+				<h1>Contáctanos</h1>
+				<p class="subtitle">Estamos listos para <span class="text-accent">rodar contigo</span>.</p>
+			</div>
+		</section>
+
+        <section class="contact-content">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Información</h3>
+                        <div class="info-item">
+                            <span class="icon">📍</span>
+                            <p>Calle 123 #45-67, Bogotá, Colombia</p>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">📞</span>
+                            <p>+57 300 123 4567</p>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">✉️</span>
+                            <p>contacto@rpmmotos.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper">
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Mensaje</label>
+                                <textarea id="message" name="message" rows="5" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+	</main>
+</Layout>
+
+<style>
+    .page-header {
+        padding: var(--spacing-xl) 0;
+        margin-top: var(--spacing-xl);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .text-accent {
+        color: var(--color-yellow);
+    }
+
+    .subtitle {
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-md);
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        margin-top: var(--spacing-lg);
+    }
+
+    .contact-info h3 {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-md);
+        color: var(--color-white);
+        border-bottom: 2px solid var(--color-yellow);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: var(--spacing-md);
+        font-size: 1.1rem;
+        color: var(--color-text);
+    }
+
+    .icon {
+        color: var(--color-yellow);
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group label {
+        font-family: var(--font-heading);
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        color: var(--color-yellow);
+    }
+
+    input, textarea {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 1rem;
+        color: var(--color-white);
+        font-family: var(--font-body);
+        font-size: 1rem;
+        transition: border-color 0.3s, background 0.3s;
+    }
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--color-yellow);
+        background: rgba(255,255,255,0.1);
+    }
+
+    .btn-submit {
+        background: var(--color-yellow);
+        color: var(--color-black);
+        border: none;
+        padding: 1rem 2rem;
+        font-family: var(--font-heading);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        align-self: flex-start;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -1,0 +1,401 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="RPM Motos | Tienda Interactiva">
+    <main class="shop-container">
+        <h1 class="page-title">Equipamiento <span class="text-red">Pro</span></h1>
+        
+        <div class="interactive-rider-wrapper">
+            <!-- Mobile Category List (Visible on small screens) -->
+            <div class="mobile-categories">
+                <h2>Categorías</h2>
+                <ul>
+                    <li><a href="#cascos">Cascos</a></li>
+                    <li><a href="#chaquetas">Chaquetas & Chalecos</a></li>
+                    <li><a href="#guantes">Guantes</a></li>
+                    <li><a href="#pantalones">Pantalones</a></li>
+                    <li><a href="#botas">Botas</a></li>
+                </ul>
+            </div>
+
+            <!-- Interactive Area (Desktop) -->
+            <div class="interactive-stage">
+                <div class="rider-figure">
+                    <!-- Placeholder for Rider Image/Silhouette -->
+                    <img src="/images/rider-silhouette.png" alt="Rider Silhouette" class="rider-img" onerror="this.onerror=null; this.src='https://placehold.co/400x800/1a1a1a/FFF.png?text=Rider+Silhouette';" />
+                    
+                    <!-- Hotspots -->
+                    <div class="hotspot head" data-category="cascos">
+                        <div class="dot"></div>
+                        <div class="tooltip">Cascos</div>
+                    </div>
+                    <div class="hotspot torso" data-category="chaquetas">
+                        <div class="dot"></div>
+                        <div class="tooltip">Torso</div>
+                    </div>
+                    <div class="hotspot hands" data-category="guantes">
+                        <div class="dot"></div>
+                        <div class="tooltip">Guantes</div>
+                    </div>
+                    <div class="hotspot legs" data-category="pantalones">
+                        <div class="dot"></div>
+                        <div class="tooltip">Pantalones</div>
+                    </div>
+                    <div class="hotspot feet" data-category="botas">
+                        <div class="dot"></div>
+                        <div class="tooltip">Botas</div>
+                    </div>
+                </div>
+
+                <!-- Product Menus (Revealed on Hover/Click) -->
+                <div class="product-menus">
+                    <div id="menu-cascos" class="category-menu">
+                        <h3>Cascos</h3>
+                        <div class="product-list">
+                            <div class="shop-item">
+                                <span class="name">RPM Carbon X</span>
+                                <span class="price">$350</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Street Fighter</span>
+                                <span class="price">$220</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Classic Retro</span>
+                                <span class="price">$180</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="menu-chaquetas" class="category-menu">
+                        <h3>Chaquetas</h3>
+                        <div class="product-list">
+                            <div class="shop-item">
+                                <span class="name">Cuero Racing</span>
+                                <span class="price">$450</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Chaleco Táctico</span>
+                                <span class="price">$150</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Touring Gore-Tex</span>
+                                <span class="price">$550</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="menu-guantes" class="category-menu">
+                        <h3>Guantes</h3>
+                        <div class="product-list">
+                            <div class="shop-item">
+                                <span class="name">Track Pro</span>
+                                <span class="price">$120</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Urban Air</span>
+                                <span class="price">$65</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="menu-pantalones" class="category-menu">
+                        <h3>Pantalones</h3>
+                        <div class="product-list">
+                            <div class="shop-item">
+                                <span class="name">Kevlar Jeans</span>
+                                <span class="price">$180</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Track Leather</span>
+                                <span class="price">$320</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="menu-botas" class="category-menu">
+                        <h3>Botas</h3>
+                        <div class="product-list">
+                            <div class="shop-item">
+                                <span class="name">Supertech R</span>
+                                <span class="price">$400</span>
+                            </div>
+                            <div class="shop-item">
+                                <span class="name">Urban Sneaker</span>
+                                <span class="price">$150</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .shop-container {
+        min-height: 100vh;
+        padding-top: 100px; /* Navbar height */
+        background-color: var(--color-black);
+        color: var(--color-white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        text-transform: uppercase;
+        margin-bottom: var(--spacing-xl);
+        text-align: center;
+    }
+
+    .text-red {
+        color: var(--color-red);
+    }
+
+    .interactive-rider-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mobile-categories {
+        display: none; /* Hidden on desktop */
+        width: 100%;
+        padding: var(--spacing-md);
+    }
+
+    .mobile-categories ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .mobile-categories li {
+        margin: var(--spacing-sm) 0;
+    }
+
+    .mobile-categories a {
+        display: block;
+        padding: var(--spacing-md);
+        background: var(--color-dark-gray);
+        color: var(--color-white);
+        text-decoration: none;
+        border-left: 3px solid var(--color-red);
+        font-weight: bold;
+    }
+
+    /* Desktop Interactive Stage */
+    .interactive-stage {
+        position: relative;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, #2a2a2a 0%, #000 70%);
+        border: 1px solid #333;
+        border-radius: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .rider-figure {
+        position: relative;
+        height: 700px;
+        width: 350px; /* Approximate width of rider */
+    }
+
+    .rider-img {
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+    }
+
+    /* Hotspots */
+    .hotspot {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .dot {
+        width: 15px;
+        height: 15px;
+        background-color: var(--color-red);
+        border-radius: 50%;
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(0.95);
+            box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+        }
+        70% {
+            transform: scale(1);
+            box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+        }
+        100% {
+            transform: scale(0.95);
+            box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+        }
+    }
+
+    .tooltip {
+        position: absolute;
+        left: 50px;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--color-black);
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-weight: bold;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .hotspot:hover .tooltip {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Positioning Hotspots (Percentages relative to rider-figure container) */
+    .hotspot.head { top: 5%; left: 45%; }        /* Helmet */
+    .hotspot.torso { top: 25%; left: 45%; }      /* Vest/Jacket */
+    .hotspot.hands { top: 35%; left: 80%; }      /* Gloves (Right hand approx) */
+    .hotspot.hands::after { /* Second glove hotspot hack or just use one */ }
+    .hotspot.legs { top: 55%; left: 45%; }       /* Pants */
+    .hotspot.feet { top: 85%; left: 45%; }       /* Boots */
+
+
+    /* Category Menus */
+    .category-menu {
+        position: absolute;
+        top: 10%;
+        right: 20px;
+        width: 250px;
+        background: rgba(0, 0, 0, 0.9);
+        border: 1px solid var(--color-red);
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(20px);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        pointer-events: none; /* Prevent interaction when hidden */
+        z-index: 20;
+    }
+
+    .category-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        pointer-events: auto;
+    }
+
+    .category-menu h3 {
+        border-bottom: 2px solid var(--color-red);
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        color: var(--color-white);
+    }
+
+    .shop-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        cursor: pointer;
+        padding: 5px;
+        transition: background 0.2s;
+    }
+
+    .shop-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .shop-item .price {
+        color: var(--color-yellow);
+        font-weight: bold;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .interactive-stage {
+            display: none;
+        }
+
+        .mobile-categories {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const hotspots = document.querySelectorAll('.hotspot');
+        const menus = document.querySelectorAll('.category-menu');
+        const stage = document.querySelector('.interactive-stage');
+        let activeMenu: HTMLElement | null = null;
+        let timeout: any;
+
+        function showMenu(categoryId: string) {
+            // Hide all menus first
+            menus.forEach(menu => menu.classList.remove('active'));
+            
+            const menu = document.getElementById(`menu-${categoryId}`);
+            if (menu) {
+                menu.classList.add('active');
+                activeMenu = menu as HTMLElement;
+            }
+        }
+
+        hotspots.forEach(hotspot => {
+            hotspot.addEventListener('mouseenter', () => {
+                clearTimeout(timeout);
+                const category = hotspot.getAttribute('data-category');
+                if (category) showMenu(category);
+            });
+
+            hotspot.addEventListener('mouseleave', () => {
+                timeout = setTimeout(() => {
+                    if (activeMenu) {
+                        activeMenu.classList.remove('active');
+                        activeMenu = null;
+                    }
+                }, 300); // Delay to allow moving to menu
+            });
+        });
+
+        // Keep menu open when hovering over it
+        menus.forEach(menu => {
+            menu.addEventListener('mouseenter', () => {
+                clearTimeout(timeout);
+            });
+            menu.addEventListener('mouseleave', () => {
+                timeout = setTimeout(() => {
+                    menu.classList.remove('active');
+                }, 300);
+            });
+        });
+
+        // Close on click outside (optional for touch)
+        if (stage) {
+             stage.addEventListener('click', (e) => {
+                if (e.target === stage) {
+                    menus.forEach(m => m.classList.remove('active'));
+                }
+             });
+        }
+    });
+</script>

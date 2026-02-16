@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Configurador | RPM Motos">
+	<main>
+		<section class="page-header">
+			<div class="container">
+				<h1>Diseña tu <span class="text-accent">RPM</span></h1>
+				<p class="subtitle">Personalización total. Única como tú.</p>
+			</div>
+		</section>
+
+        <section class="configurator-area">
+            <div class="container">
+                <div class="config-interface">
+                    <div class="bike-preview">
+                        <div class="placeholder-bike">
+                            <span class="label">Vista Previa 3D / Imagen Interactiva</span>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <h3>Opciones</h3>
+                        
+                        <div class="control-group">
+                            <label>Color Principal</label>
+                            <div class="color-options">
+                                <button class="color-btn active" style="background: var(--color-black);" aria-label="Negro Mate"></button>
+                                <button class="color-btn" style="background: var(--color-red);" aria-label="Rojo RPM"></button>
+                                <button class="color-btn" style="background: var(--color-yellow);" aria-label="Amarillo Venom"></button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Modelo</label>
+                            <select>
+                                <option>Street Fighter V4</option>
+                                <option>Dune Runner X</option>
+                                <option>Night Prowler</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+	</main>
+</Layout>
+
+<style>
+    .page-header {
+        padding: var(--spacing-xl) 0;
+        margin-top: var(--spacing-xl);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .text-accent {
+        color: var(--color-yellow);
+    }
+
+    .subtitle {
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-md);
+    }
+
+    .config-interface {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-lg);
+        align-items: start;
+    }
+
+    .placeholder-bike {
+        aspect-ratio: 16/9;
+        background: var(--color-dark-gray);
+        border: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-muted);
+        font-family: var(--font-heading);
+    }
+
+    .controls {
+        background: rgba(255,255,255,0.03);
+        padding: var(--spacing-md);
+        border-radius: 4px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .control-group {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .control-group label {
+        display: block;
+        font-family: var(--font-heading);
+        margin-bottom: 0.5rem;
+        color: var(--color-white);
+    }
+
+    .color-options {
+        display: flex;
+        gap: 10px;
+    }
+
+    .color-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .color-btn.active, .color-btn:hover {
+        transform: scale(1.1);
+        border-color: var(--color-white);
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        background: var(--color-black);
+        color: var(--color-white);
+        border: 1px solid rgba(255,255,255,0.2);
+        font-family: var(--font-body);
+    }
+
+    @media (max-width: 768px) {
+        .config-interface {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
